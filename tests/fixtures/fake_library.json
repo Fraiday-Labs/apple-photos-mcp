@@ -1,0 +1,188 @@
+{
+  "albums": [
+    "Family Shared",
+    "Lake Trip",
+    "Recents"
+  ],
+  "photos": [
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000001",
+      "filename": "IMG_1001.HEIC",
+      "created_at": "2026-11-28T07:30:00-07:00",
+      "persons": [
+        "Sam",
+        "Riley"
+      ],
+      "latitude": 39.7392,
+      "longitude": -104.9903,
+      "place": {
+        "city": "Denver",
+        "state": "Colorado"
+      },
+      "faces": [
+        {
+          "name": "Sam",
+          "x": 0.25,
+          "y": 0.4,
+          "size": 0.1
+        },
+        {
+          "name": "Riley",
+          "x": 0.75,
+          "y": 0.45,
+          "size": 0.08
+        }
+      ]
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000002",
+      "filename": "IMG_1002.HEIC",
+      "created_at": "2026-11-28T23:59:30-07:00"
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000003",
+      "filename": "IMG_1003.HEIC",
+      "created_at": "2026-11-29T00:00:10-07:00"
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000004",
+      "filename": "IMG_1004.HEIC",
+      "created_at": "2026-11-27T23:59:59-07:00"
+    },
+    {
+      "camera_make": null,
+      "camera_model": null,
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000005",
+      "filename": "IMG_1005.HEIC",
+      "created_at": "2026-11-28T09:00:00-07:00",
+      "is_screenshot": true
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000006",
+      "filename": "IMG_1006.HEIC",
+      "created_at": "2026-11-28T09:05:00-07:00",
+      "labels": [
+        "Document",
+        "Text"
+      ]
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000007",
+      "filename": "IMG_1007.HEIC",
+      "created_at": "2026-11-28T10:00:00-07:00",
+      "is_hidden": true
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000008",
+      "filename": "IMG_1008.HEIC",
+      "created_at": "2026-11-28T11:00:00-07:00",
+      "is_movie": true
+    },
+    {
+      "camera_make": "Google",
+      "camera_model": "Pixel 8",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000009",
+      "filename": "IMG_1009.HEIC",
+      "created_at": "2026-11-28T12:00:00-07:00"
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000010",
+      "filename": "IMG_1010.HEIC",
+      "created_at": "2026-11-28T13:00:00-07:00",
+      "in_shared_album": true,
+      "albums": [
+        "Family Shared"
+      ]
+    },
+    {
+      "camera_make": null,
+      "camera_model": null,
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000011",
+      "filename": "IMG_1011.HEIC",
+      "created_at": "2026-11-28T14:00:00-07:00"
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000012",
+      "filename": "IMG_1012.HEIC",
+      "created_at": "2026-11-28T15:30:00-07:00",
+      "latitude": 37.2982,
+      "longitude": -113.0263,
+      "place": {
+        "area_of_interest": "Zion National Park",
+        "city": "Springdale",
+        "state": "Utah"
+      },
+      "albums": [
+        "Lake Trip"
+      ],
+      "persons": [
+        "Sam"
+      ],
+      "labels": [
+        "Outdoor",
+        "Text"
+      ]
+    },
+    {
+      "camera_make": "Apple",
+      "camera_model": "iPhone 16 Pro",
+      "width": 4032,
+      "height": 3024,
+      "photo_id": "00000000-0000-4000-8000-000000000013",
+      "filename": "IMG_1013.HEIC",
+      "created_at": "2026-11-28T16:00:00-07:00",
+      "persons": [
+        "_UNKNOWN_",
+        "Riley"
+      ],
+      "latitude": 39.7395,
+      "longitude": -104.99,
+      "place": {
+        "city": "Denver",
+        "state": "Colorado"
+      }
+    }
+  ]
+}

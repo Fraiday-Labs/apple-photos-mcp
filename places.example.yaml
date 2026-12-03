@@ -1,0 +1,9 @@
+# Copy to ~/.config/apple-photos-mcp/places.yaml. Never commit your real one.
+# Photos taken within radius_m of a saved place are described with `write_as`
+# instead of Apple's place name. Coordinates stay on your Mac; only `write_as` is shared.
+places:
+  - label: home
+    write_as: at home
+    lat: 40.0000
+    lon: -111.0000
+    radius_m: 150

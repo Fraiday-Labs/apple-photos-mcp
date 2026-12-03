@@ -1,0 +1,14 @@
+# Copy to ~/.config/apple-photos-mcp/config.yaml (or point APPLE_PHOTOS_MCP_CONFIG at it).
+# Every setting is optional; delete what you don't need.
+
+# timezone: America/Denver      # default: your Mac's timezone
+# library_path: null            # default: the system Photos library
+# source_album: null            # limit everything to one album, by exact name
+include_shared: false           # shared albums and "Shared with You" photos
+my_devices: []                  # your phone's camera model, e.g. ["iPhone 16 Pro"], marks photos you took
+download_timeout_s: 120         # per photo, when it has to come down from iCloud
+document_labels: [Document, Receipt, Handwriting]          # photos Apple labels like this are hidden...
+keep_labels: [People, Person, Child, Baby, Adult, Crowd]   # ...unless they also have one of these
+max_long_edge: 1568             # image size sent to the assistant
+jpeg_quality: 85
+places_file: places.yaml        # saved places, next to this file
