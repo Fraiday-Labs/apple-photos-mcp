@@ -1,103 +1,125 @@
 # Apple Photos MCP
 
-A read-only [MCP](https://modelcontextprotocol.io) server that lets Claude Desktop (or any MCP client) browse and look at your Apple Photos library, right on your Mac.
+Let Claude look through your Apple Photos library. This is a small, **read-only** connector (an [MCP](https://modelcontextprotocol.io) server) that runs on your Mac and lets Claude Desktop search your photos, see who's in them and look at the pictures themselves.
 
-Ask things like:
+Ask Claude things like:
 
 - "What did we do last Saturday? Show me the best photo."
 - "Find photos of Sam from Thanksgiving week."
-- "Which photos from our Zion trip are favorites?"
+- "Which photos from our lake trip are favorites?"
 - "Write captions for the photos in my Lake Trip album."
 
-## What it can and can't do
+## What you need
 
-| Tool | What it does |
-|---|---|
-| `get_library_info` | Photo, video and album counts, your timezone |
-| `list_albums` | Every album name |
-| `search_photos` | Photos between two dates (up to 31 days), optionally by album or tagged person |
-| `get_photo_metadata` | Time, place name, tagged people, albums, favorite, taken on your phone or not |
-| `get_photo_image` | The photo itself, resized, with GPS and camera data stripped |
+- A Mac with the Photos app and your library on it (iCloud Photos is fine).
+- [Claude Desktop](https://claude.ai/download), or another app that supports local MCP servers.
+- About 10 minutes.
 
-**Read-only by design.** There is no tool that changes, moves, deletes or edits anything in your library.
+## Install (4 steps)
 
-**Privacy filters run on your Mac before anything is shared:**
+### 1. Get the code
 
-- Screenshots, screen recordings, videos, hidden photos and trash are never returned.
-- Photos Apple labels as documents, receipts or handwriting are hidden, unless they also show people.
-- Shared albums and "Shared with You" are off unless you turn them on.
-- No GPS coordinates, street addresses or file paths ever leave the server. Places come through as names ("Zion National Park", or your own saved places like "at home").
-- Images are re-encoded with all EXIF data removed.
-- People names come only from your own Apple Photos People tags.
-
-Photos you do look at are sent to whatever AI assistant you connect, the same as attaching them to a chat.
-
-## Requirements
-
-- A Mac with the Photos app (tested on macOS 26 Tahoe, Apple silicon)
-- Python 3.12+ and [uv](https://docs.astral.sh/uv/)
-- Claude Desktop, or another MCP client that supports local (stdio) servers
-
-## Setup
-
-There are 4 steps.
-
-**1. Get the code and install it**
+Open Terminal. Install [uv](https://docs.astral.sh/uv/) if you don't have it:
 
 ```bash
-git clone https://github.com/Fraiday-Labs/apple-photos-mc.git
-cd apple-photos-mc
-uv sync --extra mac
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-**2. Give Python access to your Photos library**
+Then download and set up the connector:
 
-The server reads the Photos database directly (with [OSXPhotos](https://github.com/RhetTbull/osxphotos)), which needs Full Disk Access. Find the exact program to allow:
+```bash
+git clone https://github.com/Fraiday-Labs/apple-photos-mc.git ~/Projects/apple-photos-mc
+```
+
+```bash
+cd ~/Projects/apple-photos-mc && uv sync --extra mac
+```
+
+### 2. Let it read your Photos library
+
+macOS needs your permission. Print the program that needs access:
 
 ```bash
 .venv/bin/python -c "import os, sys; print(os.path.realpath(sys.executable))"
 ```
 
-Open System Settings > Privacy & Security > Full Disk Access, click +, press Cmd+Shift+G, paste that path and add it. The first time a photo has to come down from iCloud, macOS may also ask for Photos access: allow it.
+Open **System Settings > Privacy & Security > Full Disk Access**, click **+**, press **Cmd+Shift+G**, paste the path it printed and add it.
 
-**3. Connect it to Claude Desktop**
+### 3. Add it to Claude Desktop
 
 ```bash
 uv run python scripts/install_claude_desktop.py --install
 ```
 
-This backs up your Claude Desktop config and adds an `apple-photos` server, leaving everything else alone. Quit Claude Desktop (Cmd+Q) and reopen it.
+This backs up your Claude Desktop settings and adds the connector without touching anything else. Then quit Claude Desktop completely (**Cmd+Q**) and open it again.
 
-**4. Try it**
+### 4. Try it
 
-In a new chat: "Use apple-photos to show me what I photographed yesterday." The first request after Claude Desktop starts can take 1 to 3 minutes while the library loads; after that it's quick.
+Start a new chat and ask: **"Use apple-photos to show me what I photographed yesterday."** Approve the tools when Claude asks.
+
+The first question can take 1 to 3 minutes while your library loads. After that it's quick.
+
+## What Claude can do with it
+
+| Tool | What it does |
+|---|---|
+| `get_library_info` | Counts of photos, videos and albums |
+| `list_albums` | Every album name |
+| `search_photos` | Photos between two dates (up to 31 days), optionally by album or person |
+| `get_photo_metadata` | When it was taken, place name, people, albums, favorite, whether you took it |
+| `get_photo_image` | The photo itself, resized, with location and camera data removed |
+
+There is no tool that changes, moves or deletes anything. Your library is never modified.
+
+## Privacy
+
+These filters run on your Mac before Claude sees anything:
+
+- Screenshots, screen recordings, videos, hidden photos and deleted photos are never shown.
+- Photos Apple labels as documents, receipts or handwriting are skipped, unless people are in them.
+- Shared albums and "Shared with You" photos are off unless you turn them on.
+- GPS coordinates, street addresses and file paths never leave your Mac. Places show up as names like "Zion National Park", or your own nicknames like "at home".
+- People's names come only from your own tags in Photos > People.
+
+Any photo Claude looks at is sent to Claude, the same as attaching it to a chat yourself.
 
 ## Optional settings
 
-Everything works with no config. To change something, copy `config.example.yaml` to `~/.config/apple-photos-mcp/config.yaml` and edit it. Useful ones:
+It works with no settings. To change something, copy the example file and edit it:
 
-- `my_devices: ["iPhone 16 Pro"]` marks photos taken on your own phone (`taken_by_me`). Find your model in Photos: open a photo, press Cmd+I.
-- `source_album: "Family"` limits everything to one album.
+```bash
+mkdir -p ~/.config/apple-photos-mcp && cp config.example.yaml ~/.config/apple-photos-mcp/config.yaml
+```
+
+The handy ones:
+
+- `my_devices: ["iPhone 16 Pro"]` marks which photos you took yourself. (In Photos, open a photo and press Cmd+I to see the phone model.)
+- `source_album: "Family"` limits Claude to one album.
 - `include_shared: true` includes shared albums.
 
-**Saved places:** copy `places.example.yaml` to `~/.config/apple-photos-mcp/places.yaml` and add spots like home or school. Photos taken there are described as "at home" instead of a street or neighborhood name. Coordinates in this file never leave your Mac.
+**Saved places:** to have photos at home show up as "at home", copy the places example and add your spots. These coordinates stay on your Mac.
+
+```bash
+cp places.example.yaml ~/.config/apple-photos-mcp/places.yaml
+```
+
+Restart Claude Desktop after changing settings.
 
 ## Troubleshooting
 
-- **"The Photos library is still loading"**: wait a minute and ask again. Big libraries take longer.
-- **Nothing found / permission errors**: Full Disk Access is missing, or was granted to a different Python. Rerun the command in step 2 and check that exact path is allowed. Python updates (for example through Homebrew) change the path.
-- **A photo won't load**: it's probably only in iCloud ("Optimize Mac Storage"). The server downloads it; slow connections can hit the 120-second limit (`download_timeout_s`).
-- **Logs**: Claude Desktop > Settings > Developer shows the server's log.
+- **"The Photos library is still loading":** wait a minute and ask again. Big libraries take longer.
+- **Nothing found, or permission errors:** Full Disk Access is missing or was given to a different Python. Redo step 2. Updating Python can change the path.
+- **A photo won't load:** it's probably only in iCloud. The connector downloads it, but a slow connection can take longer than the 120-second limit (`download_timeout_s` in settings).
+- **Still stuck:** Claude Desktop > Settings > Developer shows the connector's log.
 
-## Development
+## For developers
 
 ```bash
-uv sync
-uv run ruff check . && uv run pytest
+uv sync && uv run ruff check . && uv run pytest
 ```
 
-Tests use a fake library (`tests/fixtures/fake_library.json`); no real photos are ever needed or committed.
+Tests use a fake photo library (`tests/fixtures/fake_library.json`), so they run anywhere with no real photos.
 
 ## License
 
-MIT. Built by Fraiday Labs. Photo database access by [OSXPhotos](https://github.com/RhetTbull/osxphotos).
+MIT. Built by [Fraiday Labs](https://github.com/Fraiday-Labs). Reads the Photos database with [OSXPhotos](https://github.com/RhetTbull/osxphotos).
