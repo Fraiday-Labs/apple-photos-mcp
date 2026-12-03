@@ -28,11 +28,11 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 Then download and set up the connector:
 
 ```bash
-git clone https://github.com/Fraiday-Labs/apple-photos-mc.git ~/Projects/apple-photos-mc
+git clone https://github.com/Fraiday-Labs/apple-photos-mcp.git ~/Projects/apple-photos-mcp
 ```
 
 ```bash
-cd ~/Projects/apple-photos-mc && uv sync --extra mac
+cd ~/Projects/apple-photos-mcp && uv sync --extra mac
 ```
 
 ### 2. Let it read your Photos library
